@@ -1,0 +1,32 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Base policy for mggarofalo repositories: pull requests for every update, a 3-day wait on new releases, GitHub Actions pinned to commit SHAs, and major versions grouped into one weekly pull request. Nothing merges on its own unless the repository also extends the automerge preset.",
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests",
+    ":configMigration",
+    ":semanticCommits"
+  ],
+  "timezone": "America/New_York",
+  "labels": ["dependencies"],
+  "minimumReleaseAge": "3 days",
+  "osvVulnerabilityAlerts": true,
+  "vulnerabilityAlerts": {
+    "labels": ["dependencies", "security"]
+  },
+  "postUpdateOptions": ["gomodTidy"],
+  "packageRules": [
+    {
+      "description": "Only Docker Hub reports when an image was published. Images from other registries would wait forever for a release date, so they skip the wait.",
+      "matchDatasources": ["docker"],
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
+    },
+    {
+      "description": "Major versions usually need real work: one grouped pull request, opened early on Monday, merged by hand.",
+      "matchUpdateTypes": ["major"],
+      "groupName": "major updates",
+      "schedule": ["* 0-5 * * 1"],
+      "automerge": false
+    }
+  ]
+}

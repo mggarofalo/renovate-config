@@ -1,0 +1,12 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "For repositories whose CI runs the tests on every pull request: merge patch, minor and digest updates once every status check has passed. Renovate does the merge itself, because GitHub's own auto-merge waits only for required checks and some repositories require none.",
+  "platformAutomerge": false,
+  "automergeStrategy": "squash",
+  "packageRules": [
+    {
+      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "automerge": true
+    }
+  ]
+}

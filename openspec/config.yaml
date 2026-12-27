@@ -1,0 +1,25 @@
+schema: spec-driven
+
+context: |
+  Shared Renovate presets for the repositories under github.com/mggarofalo.
+  The Mend Renovate GitHub app reads them; a change here changes how every
+  repository that extends them is updated, at the app's next run.
+
+  Every change is tracked by a non-epic Plane issue in Mini Ops (MINI-<n>).
+  Name the OpenSpec change `mini-<n>-<slug>` so change, branch and PR line up.
+
+  Branching and commits are in AGENTS.md; they are binding and not repeated here.
+
+rules:
+  proposal:
+    - Open with the Plane issue id (MINI-<n>) and state what is out of scope.
+    - Name the repositories whose pull requests or merges the change affects.
+  specs:
+    - Use a flat layout, `specs/<capability>/spec.md`, named for a durable behaviour, never for a file, PR or task.
+  design:
+    - Cite the Renovate documentation page for each option the change relies on; do not describe Renovate's behaviour from memory.
+
+operations:
+  archive:
+    guidance:
+      - Archive on the change's branch as the last commit before squash-merge, so presets and specs land in one commit; main only accepts PRs.
