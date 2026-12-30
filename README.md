@@ -7,7 +7,7 @@ Shared [Renovate](https://docs.renovatebot.com/) presets for my repositories. Th
 | Preset | Extend it with | What it does |
 |---|---|---|
 | Base (`default.json`) | `github>mggarofalo/renovate-config` | Opens pull requests for every update. Holds a new release for 3 days; vulnerability fixes skip the wait. Pins GitHub Actions to commit SHAs. Puts all major versions in one "major updates" pull request, opened early on Monday. Merges nothing. |
-| Automerge (`automerge.json`) | `github>mggarofalo/renovate-config:automerge` | Squash-merges patch, minor and digest updates once every status check has passed. Only for repositories whose CI runs the tests on each pull request. |
+| Automerge (`automerge.json`) | `github>mggarofalo/renovate-config:automerge` | Squash-merges patch, minor and digest updates once every status check has passed. Only for repositories whose CI runs the tests on each pull request. The .NET SDK version in `global.json` is the exception: it gets its own pull request and is never merged automatically, because the machine that builds the repository needs that SDK installed first. |
 
 ## Use in a repository
 
