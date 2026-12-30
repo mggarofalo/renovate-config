@@ -7,6 +7,15 @@
     {
       "matchUpdateTypes": ["minor", "patch", "digest"],
       "automerge": true
+    },
+    {
+      "description": "The .NET SDK in global.json is not merged automatically: a machine whose installed SDK is older than the new version can no longer build the repository, and installing an SDK needs an administrator. The update gets its own pull request, so that the other .NET packages still merge; merge it once the SDK is installed where the repository is built.",
+      "matchManagers": ["nuget"],
+      "matchDepTypes": ["dotnet-sdk"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": ".NET SDK in global.json",
+      "groupSlug": "dotnet-sdk-global-json",
+      "automerge": false
     }
   ]
 }
